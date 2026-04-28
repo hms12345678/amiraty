@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Princess Amira</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Tajawal:wght@300;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #2c0211 0%, #000000 100%);
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* شاشة كلمة السر */
+        #login-screen {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            margin-bottom: 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            width: 80%;
+        }
+
+        button {
+            padding: 12px 40px;
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        /* المحتوى الرئيسي */
+        #main-content { display: none; width: 90%; max-width: 450px; }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 3.5rem; margin-bottom: 5px; text-shadow: 2px 2px 10px rgba(255, 77, 109, 0.5); }
+
+        #countdown {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px dashed #ff4d6d;
+            letter-spacing: 2px;
+        }
+
+        /* ستايل المشغل الجديد */
+        .player-card {
+            background: rgba(255, 255, 255, 0.08);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .player-card:hover { border-color: #ff4d6d; }
+
+        .song-info { margin-bottom: 15px; font-weight: 300; color: #ffb5c2; }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ff4d6d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #ff4d6d;
+            border-radius: 10px;
+            width: 0%;
+        }
+
+        /* رسالة عيد الميلاد */
+        #birthday-msg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .heart { color: #ff4d6d; font-size: 60px; animation: beat 0.8s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div style="font-size: 40px; margin-bottom: 10px;">🔐</div>
+        <h2>أدخلي كلمة السر يا أميرة ❤️</h2>
+        <input type="password" id="passInput" placeholder="اكتبي كلمة السر هنا...">
+        <br>
+        <button onclick="checkPass()">دخول</button>
+    </div>
+
+    <div id="main-content">
+        <h1>For Amira</h1>
+        <div id="countdown">Loading...</div>
+
+        <div class="player-card">
+            <div class="song-info">أغنيتنا الأولى 🎵</div>
+            <div class="controls">
+                <div class="play-btn" onclick="togglePlay('audio1', this)">▶</div>
+            </div>
+            <div class="progress-container" onclick="setProgress(event, 'audio1')">
+                <div class="progress-bar" id="progress1"></div>
+            </div>
+            <audio id="audio1" ontimeupdate="updateProgress('audio1', 'progress1')">
+                <source src="7395405264277097217.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="player-card">
+            <div class="song-info">أغنيتنا الثانية 🎵</div>
+            <div class="controls">
+                <div class="play-btn" onclick="togglePlay('audio2', this)">▶</div>
+            </div>
+            <div class="progress-container" onclick="setProgress(event, 'audio2')">
+                <div class="progress-bar" id="progress2"></div>
+            </div>
+            <audio id="audio2" ontimeupdate="updateProgress('audio2', 'progress2')">
+                <source src="7493998828706745104.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div id="birthday-msg">
+        <div class="heart">❤️</div>
+        <h1 style="font-size: 2.5rem; text-align: center;">Happy Birthday My Beautiful Girl</h1>
+        <p style="font-size: 1.2rem; color: #ffb5c2;">I love you soo much.. I hope you will be mine</p>
+        <button onclick="closeMsg()" style="margin-top: 30px;">Open My Website</button>
+    </div>
+
+    <script>
+        // دالة الدخول
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if (pass.toLowerCase() === 'love') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                startCountdown();
+            } else {
+                alert('كلمة السر غلط يا أميرة القلب! جربي "love"');
+            }
+        }
+
+        // تشغيل/إيقاف الأغاني
+        function togglePlay(id, btn) {
+            const audio = document.getElementById(id);
+            if (audio.paused) {
+                // إيقاف أي أغنية تانية شغالة
+                document.querySelectorAll('audio').forEach(a => a.pause());
+                document.querySelectorAll('.play-btn').forEach(b => b.innerText = '▶');
+                
+                audio.play();
+                btn.innerText = '⏸';
+            } else {
+                audio.pause();
+                btn.innerText = '▶';
+            }
+        }
+
+        // تحديث شريط التقدم
+        function updateProgress(audioId, barId) {
+            const audio = document.getElementById(audioId);
+            const bar = document.getElementById(barId);
+            const percent = (audio.currentTime / audio.duration) * 100;
+            bar.style.width = percent + '%';
+        }
+
+        // التحكم في شريط التقدم بالضغط
+        function setProgress(e, audioId) {
+            const audio = document.getElementById(audioId);
+            const width = e.currentTarget.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        function startCountdown() {
+            const targetDate = new Date('May 9, 2026 00:00:00').getTime();
+            const interval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown').innerHTML = 
+                    `${days}d : ${hours}h : ${minutes}m : ${seconds}s`;
+
+                if (distance < 0) {
+                    clearInterval(interval);
+                    document.getElementById('countdown').innerHTML = "IT'S YOUR DAY! 🎉";
+                    document.getElementById('birthday-msg').style.display = 'flex';
+                }
+            }, 1000);
+        }
+
+        function closeMsg() {
+            document.getElementById('birthday-msg').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
